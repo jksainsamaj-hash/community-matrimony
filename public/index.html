@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Matrimony - Searchable Database</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Community Matrimony</h1>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showPage('profiles')" class="nav-link">Browse Profiles</a>
+                <span id="authLinks" class="nav-auth">
+                    <a href="#" onclick="showPage('login')" class="nav-link">Login</a>
+                    <a href="#" onclick="showPage('register')" class="nav-link nav-link-primary">Register</a>
+                </span>
+                <span id="userLinks" style="display: none;" class="nav-user">
+                    <a href="#" onclick="showPage('dashboard')" class="nav-link">Dashboard</a>
+                    <a href="#" onclick="showPage('add-profile')" class="nav-link nav-link-primary">Add Profile</a>
+                    <a href="#" onclick="logout()" class="nav-link nav-link-logout">Logout</a>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Login Page -->
+        <div id="login-page" class="page" style="display: none;">
+            <div class="auth-container">
+                <h2>Login</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <p>Don't have an account? <a href="#" onclick="showPage('register')">Register here</a></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register-page" class="page" style="display: none;">
+            <div class="auth-container">
+                <h2>Register</h2>
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone (Optional)</label>
+                        <input type="tel" id="registerPhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <p>Already have an account? <a href="#" onclick="showPage('login')">Login here</a></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page" style="display: none;">
+            <h2>My Dashboard</h2>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3 id="myProfilesCount">0</h3>
+                    <p>Profiles Added</p>
+                </div>
+            </div>
+            <div class="my-profiles" id="myProfiles">
+                <h3>My Profiles</h3>
+                <div id="myProfilesList" class="profiles-grid"></div>
+            </div>
+        </div>
+
+        <!-- Add Profile Page -->
+        <div id="add-profile-page" class="page" style="display: none;">
+            <h2>Add New Profile</h2>
+            <form id="addProfileForm" onsubmit="handleAddProfile(event)" enctype="multipart/form-data">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="profileFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select id="profileGender" required>
+                            <option value="">Select</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" id="profileDob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Birth Place</label>
+                        <input type="text" id="profileBirthPlace" placeholder="e.g., Delhi">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Birth Time</label>
+                        <input type="text" id="profileBirthTime" placeholder="e.g., 10:30 AM">
+                    </div>
+                    <div class="form-group">
+                        <label>Height</label>
+                        <input type="text" id="profileHeight" placeholder="e.g., 5'8&quot;">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Education</label>
+                        <input type="text" id="profileEducation" placeholder="e.g., B.Tech, MBA">
+                    </div>
+                    <div class="form-group">
+                        <label>Occupation</label>
+                        <input type="text" id="profileOccupation" placeholder="e.g., Software Engineer">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Father Name *</label>
+                        <input type="text" id="profileFatherName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mother Name *</label>
+                        <input type="text" id="profileMotherName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Gotra</label>
+                    <input type="text" id="profileGotra" placeholder="e.g., Sharma">
+                </div>
+                <div class="form-group">
+                    <label>Siblings</label>
+                    <div id="siblingsContainer">
+                        <div class="sibling-entry">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" class="siblingName" placeholder="Sibling Name">
+                                </div>
+                                <div class="form-group">
+                                    <select class="siblingRelation">
+                                        <option value="">Relation</option>
+                                        <option value="brother">Brother</option>
+                                        <option value="sister">Sister</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <input type="number" class="siblingAge" placeholder="Age">
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-small btn-danger removeSibling">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="addSiblingBtn" class="btn btn-secondary">Add Sibling</button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" id="profileCity" required>
+                    </div>
+                    <div class="form-group">
+                        <label>State *</label>
+                        <input type="text" id="profileState" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="profileAddress" rows="2" placeholder="Full address..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>About</label>
+                    <textarea id="profileAbout" rows="4" placeholder="Tell us about the person..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Photos (Max 5)</label>
+                    <input type="file" id="profilePhotos" accept="image/*" multiple>
+                    <small>You can select multiple images</small>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Contact Phone</label>
+                        <input type="tel" id="profilePhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Email</label>
+                        <input type="email" id="profileEmail">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="profileShowPhone">
+                            Show Phone in Profile
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="profileShowEmail">
+                            Show Email in Profile
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Profile</button>
+            </form>
+        </div>
+
+        <!-- Edit Profile Page -->
+        <div id="edit-profile-page" class="page" style="display: none;">
+            <h2>Edit Profile</h2>
+            <form id="editProfileForm" onsubmit="handleEditProfile(event)" enctype="multipart/form-data">
+                <input type="hidden" id="editProfileId">
+                <!-- Same form fields as add profile, will be populated by JS -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="editFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select id="editGender" required>
+                            <option value="">Select</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" id="editDob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Birth Place</label>
+                        <input type="text" id="editBirthPlace">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Birth Time</label>
+                        <input type="text" id="editBirthTime">
+                    </div>
+                    <div class="form-group">
+                        <label>Height</label>
+                        <input type="text" id="editHeight">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Education</label>
+                        <input type="text" id="editEducation">
+                    </div>
+                    <div class="form-group">
+                        <label>Occupation</label>
+                        <input type="text" id="editOccupation">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Father Name *</label>
+                        <input type="text" id="editFatherName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mother Name *</label>
+                        <input type="text" id="editMotherName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Gotra</label>
+                    <input type="text" id="editGotra">
+                </div>
+                <div class="form-group">
+                    <label>Siblings</label>
+                    <div id="editSiblingsContainer">
+                        <!-- Siblings will be populated by JS -->
+                    </div>
+                    <button type="button" id="editAddSiblingBtn" class="btn btn-secondary">Add Sibling</button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" id="editCity" required>
+                    </div>
+                    <div class="form-group">
+                        <label>State *</label>
+                        <input type="text" id="editState" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="editAddress" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>About</label>
+                    <textarea id="editAbout" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Current Photos</label>
+                    <div id="currentPhotos" class="photos-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label>Add More Photos (Max 5)</label>
+                    <input type="file" id="editPhotos" accept="image/*" multiple>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Contact Phone</label>
+                        <input type="tel" id="editPhone">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Email</label>
+                        <input type="email" id="editEmail">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="editShowPhone">
+                            Show Phone in Profile
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="editShowEmail">
+                            Show Email in Profile
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+                <button type="button" class="btn btn-secondary" onclick="showPage('dashboard')">Cancel</button>
+            </form>
+        </div>
+
+        <!-- Profiles List Page -->
+        <div id="profiles-page" class="page">
+            <h2>Browse Profiles</h2>
+            
+            <!-- Search Filters -->
+            <div class="filters-container">
+                <h3 class="filters-title">Search & Filter Profiles</h3>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Search by Name</label>
+                        <input type="text" id="filterName" placeholder="Enter full name">
+                    </div>
+                    <div class="filter-group">
+                        <label>Gender</label>
+                        <select id="filterGender">
+                            <option value="">All</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Age Range</label>
+                        <div class="age-range">
+                            <input type="number" id="filterMinAge" placeholder="Min" min="18" max="100">
+                            <span>to</span>
+                            <input type="number" id="filterMaxAge" placeholder="Max" min="18" max="100">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Education</label>
+                        <input type="text" id="filterEducation" placeholder="e.g., B.Tech">
+                    </div>
+                    <div class="filter-group">
+                        <label>Occupation</label>
+                        <input type="text" id="filterOccupation" placeholder="e.g., Engineer">
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" onclick="searchProfiles()">Search</button>
+                    <button class="btn btn-secondary" onclick="clearFilters()">Clear</button>
+                </div>
+            </div>
+
+            <!-- Profiles Grid -->
+            <div id="profilesList" class="profiles-grid"></div>
+            <div id="loading" class="loading" style="display: none;">Loading...</div>
+            <div id="noResults" class="no-results" style="display: none;">No profiles found</div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+
+        <!-- Profile Detail Page -->
+        <div id="profile-detail-page" class="page" style="display: none;">
+            <button class="btn btn-secondary" onclick="showPage('profiles')">← Back to Profiles</button>
+            <div id="profileDetail" class="profile-detail"></div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
